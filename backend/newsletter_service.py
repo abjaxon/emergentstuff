@@ -52,7 +52,18 @@ class NewsletterService:
         """Get all active subscriptions"""
         try:
             subscriptions = await self.collection.find({"is_active": True}).to_list(1000)
-            return subscriptions
+            # Convert MongoDB documents to clean dictionaries
+            clean_subscriptions = []
+            for sub in subscriptions:
+                clean_sub = {
+                    "id": sub.get("id"),
+                    "email": sub.get("email"),
+                    "subscribed_at": sub.get("subscribed_at"),
+                    "is_active": sub.get("is_active", True),
+                    "source": sub.get("source", "newsletter_landing")
+                }
+                clean_subscriptions.append(clean_sub)
+            return clean_subscriptions
         except Exception as e:
             logger.error(f"Error fetching subscriptions: {str(e)}")
             raise
