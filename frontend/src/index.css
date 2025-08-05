@@ -2,12 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import Inter font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Import modern fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
 body {
     margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
         "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
         "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -47,34 +48,12 @@ code {
         --chart-5: 27 87% 67%;
         --radius: 0.5rem;
 
-        /* Network Brand Colors */
-        --bg-page: #FAFFEE;           /* Main page background */
-        --bg-card: #FAFAFF;           /* Card backgrounds */ 
-        --bg-subtle: #EDEDFE;         /* Light section backgrounds */
-        --bg-section: #CACAFC;        /* Subtle purple sections */
-        
-        /* Text Colors */
-        --text-primary: #004534;      /* Main headings and content */
-        --text-secondary: #0C6951;    /* Supporting text */
-        --text-light: #807979;        /* Captions, metadata */
-        
-        /* Borders */
-        --border-light: #CACAFC;      /* Subtle separators */
-        --border-medium: #DDDDDD;     /* Standard borders */
-        --border-strong: #B0B0B0;     /* Emphasized borders */
-        
-        /* Brand Accent Colors */
-        --brand-primary: #D3FF62;     /* Main Network green */
-        --brand-dark: #004534;        
-        --brand-hover: #0C6951;      
-
-        /* Spacing System */
-        --spacing-xs: 8px;      /* Small spacing */
-        --spacing-small: 16px;  /* Standard spacing */
-        --spacing-medium: 24px; /* Large spacing */
-        --spacing-large: 32px;  /* Extra large spacing */
-        --spacing-xl: 48px;     /* Major section spacing */
-        --spacing-giant: 64px;  /* Hero section spacing */
+        /* SportsLeo Brand Colors */
+        --sportsleo-red: #D62828;        /* Bold Red - Primary */
+        --sportsleo-green: #2D6A4F;      /* Vibrant Green - Primary Alt */
+        --sportsleo-yellow: #FFB703;     /* Yellow - Highlight/CTA */
+        --sportsleo-red-hover: #B91C1C;  /* Darker red for hover */
+        --sportsleo-green-hover: #1F4A37; /* Darker green for hover */
     }
   .dark {
         --background: 0 0% 3.9%;
@@ -113,291 +92,97 @@ code {
     }
 }
 
-/* Network Design System Components */
-.network-header {
-  background: var(--bg-page);
-  position: absolute;
-  top: 32px;
-  width: 100%;
-  z-index: 99999;
-  padding: 0 12px;
+/* Font family utilities */
+.font-inter {
+  font-family: 'Inter', sans-serif;
 }
 
-.nav-wrapper {
-  max-width: 1440px;
-  margin: 0 auto;
-  background: var(--brand-dark);
-  border-radius: 25px;
-  padding: 8px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 2px 8px rgba(0, 69, 52, 0.25);
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
 }
 
-.network-logo {
-  font-size: 18px;
-  font-weight: 600;
-  color: white;
-  text-decoration: none;
+/* Custom animations for better UX */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.network-nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
 }
 
-.network-nav-link {
-  color: white;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-  padding: 8px 16px;
-  border-radius: 20px;
-  transition: all 0.2s ease;
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(214, 40, 40, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(214, 40, 40, 0.8);
+  }
 }
 
-.network-nav-link:hover {
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Responsive text sizing */
+@media (max-width: 768px) {
+  .text-responsive-xl {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+}
+
+@media (min-width: 769px) {
+  .text-responsive-xl {
+    font-size: 3.5rem;
+    line-height: 1.1;
+  }
+}
+
+/* Glass morphism effect for cards */
+.glass-card {
   background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.network-card {
-  background: var(--bg-card);
-  border-radius: 32px;
-  padding: var(--spacing-large);
-  box-shadow: 0 2px 8px rgba(0, 69, 52, 0.25);
+/* Button hover effects */
+.btn-hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
 }
 
-.network-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 69, 52, 0.25);
-}
-
-.network-card-title {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 600;
-  line-height: 1.3;
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
-}
-
-.network-card-content {
-  font-size: clamp(1rem, 2vw, 1.125rem);
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.btn-primary {
-  background: var(--brand-dark);
-  color: white;
-  border: none;
-  border-radius: 25px; /* Pill shape */
-  padding: 14px 32px;
-  font-size: clamp(1rem, 2vw, 1.125rem);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  line-height: 1.2;
-}
-
-.btn-primary:hover {
-  background: var(--brand-hover);
+.btn-hover-lift:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 69, 52, 0.25);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-.btn-primary:active {
-  transform: translateY(0) scale(0.98);
+/* Text gradient for headlines */
+.text-gradient {
+  background: linear-gradient(135deg, #FFB703, #D62828);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.btn-secondary {
-  background: transparent;
-  color: var(--brand-dark);
-  border: 2px solid var(--brand-dark);
-  border-radius: 25px; /* Pill shape */
-  padding: 12px 30px;
-  font-size: clamp(1rem, 2vw, 1.125rem);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-decoration: none;
-  display: inline-block;
-  min-height: 48px;
+/* Custom focus states */
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.3);
 }
 
-.btn-secondary:hover {
-  background: var(--brand-dark);
-  color: white;
-  transform: translateY(-2px);
-}
-
-/* Typography System */
-.display-large { 
-  font-size: clamp(3rem, 6.5vw, 5rem); 
-  font-weight: 700; 
-  line-height: 0.95; 
-  color: var(--text-primary);
-}
-
-.display-medium { 
-  font-size: clamp(2rem, 4vw, 3rem); 
-  font-weight: 600; 
-  line-height: 1.2; 
-  color: var(--text-primary);
-}
-
-.display-small { 
-  font-size: clamp(1.5rem, 3vw, 2rem); 
-  font-weight: 600; 
-  line-height: 1.3; 
-  color: var(--text-primary);
-}
-
-.heading-1 { 
-  font-size: clamp(2rem, 4vw, 3rem); 
-  font-weight: 600; 
-  line-height: 1.2; 
-  color: var(--text-primary);
-}
-
-.heading-2 { 
-  font-size: clamp(1.5rem, 3vw, 2rem); 
-  font-weight: 600; 
-  line-height: 1.3; 
-  color: var(--text-primary);
-}
-
-.heading-3 { 
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem); 
-  font-weight: 600; 
-  line-height: 1.4; 
-  color: var(--text-primary);
-}
-
-.body-large { 
-  font-size: clamp(1.125rem, 2.5vw, 1.25rem); 
-  font-weight: 400; 
-  line-height: 1.6; 
-  color: var(--text-secondary);
-}
-
-.body-medium { 
-  font-size: clamp(1rem, 2vw, 1.125rem); 
-  font-weight: 400; 
-  line-height: 1.6; 
-  color: var(--text-secondary);
-}
-
-.body-small { 
-  font-size: clamp(0.875rem, 1.5vw, 1rem); 
-  font-weight: 400; 
-  line-height: 1.5; 
-  color: var(--text-light);
-}
-
-.caption { 
-  font-size: clamp(0.75rem, 1vw, 0.875rem); 
-  font-weight: 400; 
-  line-height: 1.4; 
-  color: var(--text-light);
-}
-
-.button-text { 
-  font-size: clamp(1rem, 2vw, 1.125rem); 
-  font-weight: 600; 
-  line-height: 1.2; 
-}
-
-.link-text { 
-  font-size: clamp(1rem, 2vw, 1.125rem); 
-  font-weight: 500; 
-  line-height: 1.2; 
-  color: var(--brand-dark);
-  text-decoration: none;
-}
-
-.link-text:hover {
-  text-decoration: underline;
-}
-
-/* Container System */
-.container {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 12px;
-}
-
-@media (max-width: 1024px) {
-  .container {
-    padding: 0 16px;
-  }
-}
-
-@media (max-width: 781px) {
-  .container {
-    padding: 0 12px;
-  }
-  
-  .network-header {
-    top: 0;
-    position: fixed;
-  }
-  
-  .nav-wrapper {
-    border-radius: 0;
-    padding: 16px;
-  }
-  
-  .network-nav {
-    display: none;
-  }
-  
-  .network-card {
-    border-radius: 24px;
-    padding: var(--spacing-medium);
-  }
-}
-
-/* Animations */
-.animated {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.6s ease;
-}
-
-.animated.fadeIn {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hover-lift {
-  transition: transform 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-}
-
-/* Utility Classes */
-.space-xs { margin: var(--spacing-xs); }
-.space-sm { margin: var(--spacing-small); }
-.space-md { margin: var(--spacing-medium); }
-.space-lg { margin: var(--spacing-large); }
-.space-xl { margin: var(--spacing-xl); }
-.space-giant { margin: var(--spacing-giant); }
-
-.pad-xs { padding: var(--spacing-xs); }
-.pad-sm { padding: var(--spacing-small); }
-.pad-md { padding: var(--spacing-medium); }
-.pad-lg { padding: var(--spacing-large); }
-.pad-xl { padding: var(--spacing-xl); }
-.pad-giant { padding: var(--spacing-giant); }
+/* Utility classes for SportsLeo colors */
+.text-sportsleo-red { color: #D62828; }
+.text-sportsleo-green { color: #2D6A4F; }
+.text-sportsleo-yellow { color: #FFB703; }
+.bg-sportsleo-red { background-color: #D62828; }
+.bg-sportsleo-green { background-color: #2D6A4F; }
+.bg-sportsleo-yellow { background-color: #FFB703; }
+.border-sportsleo-red { border-color: #D62828; }
+.border-sportsleo-green { border-color: #2D6A4F; }
+.border-sportsleo-yellow { border-color: #FFB703; }
