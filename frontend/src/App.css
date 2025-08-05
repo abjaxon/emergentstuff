@@ -1,3 +1,8 @@
+/* Override default App styles for newsletter landing page */
+.App {
+  text-align: left; /* Override center alignment for better reading flow */
+}
+
 .App-logo {
     height: 40vmin;
     pointer-events: none;
