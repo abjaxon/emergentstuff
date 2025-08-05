@@ -18,7 +18,7 @@ import {
   Award,
   ArrowRight,
   CheckCircle,
-  Football
+  Trophy
 } from 'lucide-react';
 import { mockArticles, mockBettingTips, mockStats, mockTestimonials } from '../data/mock';
 
