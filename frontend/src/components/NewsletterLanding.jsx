@@ -205,7 +205,7 @@ const NewsletterLanding = () => {
 
                 <div className="space-y-3">
                   <Label className="text-[#004534]">
-                    <Football className="inline h-4 w-4 mr-2" />
+                    <Trophy className="inline h-4 w-4 mr-2" />
                     Vipengele vya Kuvutia
                   </Label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
